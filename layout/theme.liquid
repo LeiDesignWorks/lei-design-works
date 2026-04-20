@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="nl" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <title>
+    {%- if page_title == blank -%}
+      {{ shop.name }}
+    {%- else -%}
+      {{ page_title }} — {{ shop.name }}
+    {%- endif -%}
+  </title>
+
+  {%- if page_description -%}
+    <meta name="description" content="{{ page_description | escape }}">
+  {%- endif -%}
+
+  <link rel="canonical" href="{{ canonical_url }}">
+
+  {%- if settings.favicon != blank -%}
+    <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32 }}">
+  {%- endif -%}
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+
+  {{ 'base.css' | asset_url | stylesheet_tag }}
+
+  <style>
+    :root {
+      --color-bg-primary:     {{ settings.color_bg_primary | default: '#111111' }};
+      --color-bg-secondary:   {{ settings.color_bg_secondary | default: '#1e1e1e' }};
+      --color-text-primary:   {{ settings.color_text_primary | default: '#f5f0eb' }};
+      --color-text-secondary: {{ settings.color_text_secondary | default: '#a09990' }};
+      --color-accent:         {{ settings.color_accent | default: '#c8a96e' }};
+      --color-accent-hover:   {{ settings.color_accent_hover | default: '#b8956a' }};
+      --color-border:         {{ settings.color_border | default: '#2e2e2e' }};
+    }
+    html { font-size: {{ settings.body_font_size | default: 16 }}px; }
+  </style>
+
+  {{ content_for_header }}
+
+  <script>document.documentElement.classList.remove('no-js');</script>
+</head>
+
+<body class="template-{{ template.name }}{%- if template.suffix %} template-{{ template.name }}-{{ template.suffix }}{%- endif -%}">
+
+  {%- render 'icon-sprite' -%}
+
+  <!-- Cart overlay -->
+  <div id="cart-overlay" class="cart-overlay" aria-hidden="true"></div>
+
+  <!-- Mobile nav overlay -->
+  <div id="mobile-nav-overlay" class="mobile-nav-overlay" aria-hidden="true"></div>
+
+  <!-- Mobile navigation -->
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobiel menu" aria-hidden="true">
+    <div class="mobile-nav__header">
+      <a href="/" class="header__logo-link" aria-label="{{ shop.name }}">
+        <span class="header__logo-name">Lei Design Works</span>
+        <span class="header__logo-tagline">Precision in Wood</span>
+        <div class="header__logo-lines" aria-hidden="true">
+          <span class="header__logo-line"></span>
+          <span class="header__logo-line"></span>
+          <span class="header__logo-line"></span>
+        </div>
+      </a>
+      <button class="mobile-nav__close" id="mobile-nav-close" aria-label="Menu sluiten">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <ul class="mobile-nav__list" role="list">
+      <li class="mobile-nav__item"><a href="/collections/all" class="mobile-nav__link">Collectie</a></li>
+      <li class="mobile-nav__item"><a href="/collections/walnut" class="mobile-nav__link">Walnut</a></li>
+      <li class="mobile-nav__item"><a href="/collections/hard-maple" class="mobile-nav__link">Hard Maple</a></li>
+      <li class="mobile-nav__item"><a href="/pages/over-ons" class="mobile-nav__link">Over ons</a></li>
+      <li class="mobile-nav__item"><a href="/pages/contact" class="mobile-nav__link">Contact</a></li>
+    </ul>
+    <div class="mobile-nav__footer">
+      <a href="/collections/all" class="btn btn--primary btn--full">Bekijk collectie</a>
+    </div>
+  </nav>
+
+  <!-- Cart drawer -->
+  {%- section 'cart-drawer' -%}
+
+  <!-- Header -->
+  {%- section 'header' -%}
+
+  <!-- Main content -->
+  <main id="main-content" role="main" tabindex="-1">
+    {{ content_for_layout }}
+  </main>
+
+  <!-- Footer -->
+  {%- section 'footer' -%}
+
+  <!-- Custom cursor (desktop only) -->
+  <div id="custom-cursor" class="custom-cursor" aria-hidden="true">
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+  </div>
+
+  <script src="{{ 'animations.js' | asset_url }}" defer></script>
+  <script src="{{ 'theme.js' | asset_url }}" defer></script>
+
+</body>
+</html>

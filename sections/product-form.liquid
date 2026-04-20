@@ -1,0 +1,128 @@
+{%- assign current_product = product -%}
+{%- assign current_variant = current_product.selected_or_first_available_variant -%}
+
+<div class="product-info">
+
+  <nav class="breadcrumb" aria-label="Broodkruimel">
+    <span class="breadcrumb__item"><a href="/" class="breadcrumb__link">Home</a></span>
+    <span class="breadcrumb__sep" aria-hidden="true">/</span>
+    <span class="breadcrumb__item">
+      {%- if current_product.collections.first -%}
+        <a href="{{ current_product.collections.first.url }}" class="breadcrumb__link">
+          {{ current_product.collections.first.title }}
+        </a>
+      {%- else -%}
+        <a href="/collections/all" class="breadcrumb__link">Collectie</a>
+      {%- endif -%}
+    </span>
+    <span class="breadcrumb__sep" aria-hidden="true">/</span>
+    <span class="breadcrumb__item breadcrumb__item--active" aria-current="page">{{ current_product.title }}</span>
+  </nav>
+
+  <p class="product-info__eyebrow">{{ current_product.vendor | default: 'Lei Design Works' }}</p>
+  <h1 class="product-info__title">{{ current_product.title }}</h1>
+
+  <div class="product-info__price-row">
+    <span class="product-info__price" id="product-price">{{ current_variant.price | money }}</span>
+    {%- if current_variant.compare_at_price > current_variant.price -%}
+      <span class="product-info__price--compare" id="product-compare-price">
+        {{ current_variant.compare_at_price | money }}
+      </span>
+    {%- endif -%}
+  </div>
+
+  <div class="product-info__desc">
+    {{ current_product.description | strip_html | truncate: 220 }}
+  </div>
+
+  {%- form 'product', current_product, data-product-form: true -%}
+    <input type="hidden" name="id" value="{{ current_variant.id }}">
+
+    {%- unless current_product.has_only_default_variant -%}
+      {%- for option in current_product.options_with_values -%}
+        <div class="product-info__option-group">
+          <div class="product-info__option-label">
+            {{ option.name }}: <span id="opt-val-{{ forloop.index }}">{{ option.selected_value }}</span>
+          </div>
+          <div class="variant-btns" data-option-index="{{ forloop.index0 }}">
+            {%- for value in option.values -%}
+              <button
+                type="button"
+                class="variant-btn{% if option.selected_value == value %} is-selected{% endif %}"
+                data-value="{{ value }}"
+              >{{ value }}</button>
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    {%- endunless -%}
+
+    <!-- Gravure -->
+    <div class="engraving-field">
+      <p class="engraving-field__title">Persoonlijke gravure</p>
+      <p class="engraving-field__desc">Optioneel — naam, datum of boodschap (max. 30 tekens).</p>
+      <div class="engraving-field__input-wrap">
+        <input
+          type="text"
+          id="engraving-input"
+          name="properties[Gravure]"
+          placeholder="bijv. Familie Jansen of 25 jaar samen"
+          maxlength="30"
+          autocomplete="off"
+        >
+        <span class="engraving-field__count" aria-live="polite">0/30</span>
+      </div>
+    </div>
+
+    <!-- Add to cart -->
+    <div class="product-info__add-to-cart">
+      <button
+        type="submit"
+        class="btn btn--primary btn--full btn--lg"
+        {%- unless current_variant.available -%}disabled{%- endunless -%}
+      >
+        {%- if current_variant.available -%}In winkelwagen{%- else -%}Uitverkocht{%- endif -%}
+      </button>
+    </div>
+
+    <button type="button" class="product-info__wishlist">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+      </svg>
+      Toevoegen aan verlanglijst
+    </button>
+
+  {%- endform -%}
+
+  <div class="product-info__meta">
+    <div class="product-info__meta-row">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <rect x="1" y="3" width="15" height="13"/>
+        <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+        <circle cx="5.5" cy="18.5" r="2.5"/>
+        <circle cx="18.5" cy="18.5" r="2.5"/>
+      </svg>
+      Gratis verzending bij bestelling vanaf €75
+    </div>
+    <div class="product-info__meta-row">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+      </svg>
+      Levertijd 3–5 werkdagen
+    </div>
+    <div class="product-info__meta-row">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      </svg>
+      30 dagen retourrecht
+    </div>
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Productformulier",
+  "settings": []
+}
+{% endschema %}

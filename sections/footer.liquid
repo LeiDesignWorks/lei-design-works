@@ -1,0 +1,129 @@
+<footer class="site-footer" role="contentinfo">
+
+  <div class="footer__main">
+    <div class="container">
+      <div class="footer__grid">
+
+        <!-- Brand col -->
+        <div class="footer__brand">
+          <div class="footer__brand-logo">
+            <a href="/" aria-label="{{ shop.name }}" style="text-decoration:none">
+              <span class="footer__brand-name">Lei Design Works</span>
+              <span class="footer__brand-tagline">Precision in Wood</span>
+              <div class="footer__brand-lines" aria-hidden="true">
+                <span class="footer__brand-line"></span>
+                <span class="footer__brand-line"></span>
+                <span class="footer__brand-line"></span>
+              </div>
+            </a>
+          </div>
+          <p class="footer__brand-text">
+            Handgemaakte CNC-afgewerkte snijplanken van Europees walnut en hard maple.
+            Elk stuk is uniek — gemaakt met precisie en passie voor het ambacht.
+          </p>
+          <div class="footer__social">
+            {%- if settings.social_instagram != blank -%}
+              <a href="{{ settings.social_instagram }}" class="footer__social-link" aria-label="Instagram" rel="noopener noreferrer" target="_blank">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                  <circle cx="12" cy="12" r="4"/>
+                  <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/>
+                </svg>
+              </a>
+            {%- endif -%}
+            {%- if settings.social_pinterest != blank -%}
+              <a href="{{ settings.social_pinterest }}" class="footer__social-link" aria-label="Pinterest" rel="noopener noreferrer" target="_blank">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.04-2.83.18-.77 1.24-5.26 1.24-5.26s-.32-.64-.32-1.58c0-1.48.86-2.59 1.93-2.59.91 0 1.35.68 1.35 1.5 0 .91-.58 2.28-.88 3.55-.25 1.06.53 1.93 1.57 1.93 1.88 0 3.14-2.42 3.14-5.29 0-2.18-1.47-3.71-3.57-3.71-2.43 0-3.86 1.82-3.86 3.71 0 .74.28 1.52.64 1.95.07.08.08.16.06.24l-.24.97c-.04.15-.13.18-.29.11-1.07-.5-1.74-2.07-1.74-3.33 0-2.71 1.97-5.19 5.68-5.19 2.98 0 5.3 2.12 5.3 4.95 0 2.96-1.86 5.33-4.44 5.33-.87 0-1.68-.45-1.96-.98l-.53 1.99c-.19.74-.71 1.67-1.06 2.24.8.25 1.64.38 2.51.38 5.52 0 10-4.48 10-10S17.52 2 12 2z"/>
+                </svg>
+              </a>
+            {%- endif -%}
+            {%- if settings.social_facebook != blank -%}
+              <a href="{{ settings.social_facebook }}" class="footer__social-link" aria-label="Facebook" rel="noopener noreferrer" target="_blank">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+                </svg>
+              </a>
+            {%- endif -%}
+          </div>
+        </div>
+
+        <!-- Winkel links -->
+        <div>
+          <h3 class="footer__col-title">Winkel</h3>
+          <ul class="footer__links" role="list">
+            <li><a href="/collections/all" class="footer__link">Alle snijplanken</a></li>
+            <li><a href="/collections/walnut" class="footer__link">Walnut collectie</a></li>
+            <li><a href="/collections/hard-maple" class="footer__link">Hard Maple collectie</a></li>
+            <li><a href="/collections/cadeaus" class="footer__link">Cadeaux</a></li>
+            <li><a href="/collections/sale" class="footer__link">Uitverkoop</a></li>
+          </ul>
+        </div>
+
+        <!-- Klantenservice -->
+        <div>
+          <h3 class="footer__col-title">Service</h3>
+          <ul class="footer__links" role="list">
+            <li><a href="/pages/over-ons" class="footer__link">Over ons</a></li>
+            <li><a href="/pages/contact" class="footer__link">Contact</a></li>
+            <li><a href="/pages/verzending" class="footer__link">Verzending & retour</a></li>
+            <li><a href="/pages/verzorging" class="footer__link">Onderhoudstips</a></li>
+            <li><a href="/pages/gravure" class="footer__link">Persoonlijke gravure</a></li>
+            <li><a href="/policies/faq" class="footer__link">Veelgestelde vragen</a></li>
+          </ul>
+        </div>
+
+        <!-- Nieuwsbrief -->
+        <div class="footer__newsletter">
+          <h3 class="footer__col-title">Nieuwsbrief</h3>
+          <p class="footer__newsletter-text">
+            Ontvang exclusieve kortingen, nieuwe collectie-updates en ambachtelijke verhalen
+            direct in je inbox.
+          </p>
+          <form class="footer__newsletter-form" action="/contact#newsletter" method="POST" novalidate>
+            <input type="hidden" name="form_type" value="customer">
+            <input type="hidden" name="utf8" value="✓">
+            <input
+              class="footer__newsletter-input"
+              type="email"
+              name="contact[email]"
+              placeholder="jouw@emailadres.nl"
+              autocomplete="email"
+              aria-label="E-mailadres voor nieuwsbrief"
+              required
+            >
+            <button type="submit" class="footer__newsletter-btn">Aanmelden</button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="footer__bottom">
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem">
+      <p class="footer__copyright">
+        &copy; {{ 'now' | date: '%Y' }} Lei Design Works. Alle rechten voorbehouden.
+        &nbsp;·&nbsp;
+        <a href="/policies/privacy-policy" style="color:inherit;text-decoration:none">Privacybeleid</a>
+        &nbsp;·&nbsp;
+        <a href="/policies/terms-of-service" style="color:inherit;text-decoration:none">Algemene voorwaarden</a>
+      </p>
+      <div class="footer__payment" aria-label="Betaalmethoden">
+        <span class="footer__payment-label">Betaal met</span>
+        {%- for type in shop.enabled_payment_types -%}
+          {{ type | payment_type_svg_tag: class: 'footer__payment-icon' }}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": []
+}
+{% endschema %}

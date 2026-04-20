@@ -1,0 +1,84 @@
+{%- comment -%}
+  Product card snippet
+  Usage: render 'product-card', product: product
+{%- endcomment -%}
+
+{%- assign card_product = product -%}
+{%- assign first_variant = card_product.selected_or_first_available_variant -%}
+
+<article class="product-card">
+  <div class="product-card__media">
+    {%- if card_product.featured_image != blank -%}
+      <img
+        class="product-card__img"
+        src="{{ card_product.featured_image | image_url: width: 600 }}"
+        srcset="{{ card_product.featured_image | image_url: width: 400 }} 400w,
+                {{ card_product.featured_image | image_url: width: 600 }} 600w,
+                {{ card_product.featured_image | image_url: width: 800 }} 800w"
+        sizes="(max-width: 500px) 100vw, (max-width: 820px) 50vw, 33vw"
+        alt="{{ card_product.featured_image.alt | default: card_product.title | escape }}"
+        width="600"
+        height="450"
+        loading="lazy"
+      >
+    {%- else -%}
+      <div class="placeholder-img product-card__img" style="aspect-ratio:4/3">
+        {{ 'product-1' | placeholder_svg_tag }}
+      </div>
+    {%- endif -%}
+
+    <!-- Hover overlay -->
+    <div class="product-card__overlay" aria-hidden="true">
+      <a href="{{ card_product.url }}" class="btn btn--primary btn--sm product-card__overlay-cta" tabindex="-1">
+        Bekijk product
+      </a>
+    </div>
+
+    <!-- Badges -->
+    <div class="product-card__badge-wrap" aria-hidden="true">
+      {%- if card_product.available == false -%}
+        <span class="badge" style="background:rgba(224,112,96,0.15);color:#e07060;border:1px solid rgba(224,112,96,0.25)">Uitverkocht</span>
+      {%- elsif card_product.compare_at_price > card_product.price -%}
+        {%- assign discount = card_product.compare_at_price | minus: card_product.price | times: 100 | divided_by: card_product.compare_at_price -%}
+        <span class="badge badge--accent">-{{ discount }}%</span>
+      {%- elsif card_product.created_at > 'now' | date: '%s' | minus: 2592000 -%}
+        <span class="badge badge--new">Nieuw</span>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="product-card__body">
+    {%- if card_product.type != blank -%}
+      <span class="product-card__category">{{ card_product.type }}</span>
+    {%- endif -%}
+
+    <a href="{{ card_product.url }}" class="product-card__title">{{ card_product.title }}</a>
+
+    {%- if card_product.metafields.custom.short_description != blank -%}
+      <p class="product-card__desc">{{ card_product.metafields.custom.short_description }}</p>
+    {%- else -%}
+      <p class="product-card__desc">
+        {%- if card_product.description != blank -%}
+          {{ card_product.description | strip_html | truncate: 80 }}
+        {%- endif -%}
+      </p>
+    {%- endif -%}
+
+    <div class="product-card__footer">
+      <div>
+        <span class="product-card__price">{{ first_variant.price | money }}</span>
+        {%- if first_variant.compare_at_price > first_variant.price -%}
+          <span class="product-card__price--compare">{{ first_variant.compare_at_price | money }}</span>
+        {%- endif -%}
+      </div>
+      {%- if card_product.available -%}
+        <button
+          type="button"
+          class="btn btn--primary btn--sm"
+          data-variant-id="{{ first_variant.id }}"
+          onclick="LDW && LDW.CartAPI.add(this.dataset.variantId).then(function(){ LDW.CartDrawer.refresh(); LDW.CartDrawer.open(); })"
+        >+</button>
+      {%- endif -%}
+    </div>
+  </div>
+</article>

@@ -1,0 +1,93 @@
+<section class="materials-section section--xl">
+  <div class="container">
+
+    <div class="section-heading anim-fade-up">
+      <span class="section-heading__eyebrow">{{ section.settings.eyebrow | default: 'Materialen' }}</span>
+      <h2 class="section-heading__title">{{ section.settings.heading | default: 'Walnut vs. Hard Maple' }}</h2>
+      <p class="section-heading__subtitle">{{ section.settings.subtitle | default: 'Twee uitzonderlijke houtsoorten, elk met eigen karakter en warmte.' }}</p>
+    </div>
+
+    <div class="materials-grid">
+
+      <!-- Walnut card -->
+      <div class="material-card anim-fade-up delay-1">
+        <div class="material-card__media curtain">
+          {%- if section.settings.walnut_image != blank -%}
+            <img src="{{ section.settings.walnut_image | image_url: width: 900 }}"
+                 alt="Walnut snijplank" width="900" height="560" loading="lazy">
+          {%- else -%}
+            <div class="placeholder-img" style="aspect-ratio:16/10">
+              {{ 'collection-1' | placeholder_svg_tag }}
+            </div>
+          {%- endif -%}
+        </div>
+        <div class="material-card__body">
+          <span class="material-card__eyebrow">{{ section.settings.walnut_eyebrow | default: 'Donker & dramatisch' }}</span>
+          <h3 class="material-card__title">{{ section.settings.walnut_title | default: 'Europees Walnut' }}</h3>
+          <p class="material-card__text">{{ section.settings.walnut_text | default: 'Rijke donkere tinten met unieke nerftekeningen. Walnut is een absoluut statement in elke keuken — een materiaal dat met de tijd mooier wordt.' }}</p>
+          <ul class="material-card__features">
+            <li class="material-card__feature">Hartheid: 1010 lbf (Janka)</li>
+            <li class="material-card__feature">Kleur: Donkerbruin met chocolatetonen</li>
+            <li class="material-card__feature">Nerf: Rechtlijnig tot golvend</li>
+            <li class="material-card__feature">Ideaal voor: premium cadeaus & staande planken</li>
+          </ul>
+          <div style="margin-top:2rem">
+            <a href="/collections/walnut" class="btn btn--outline btn--sm">Bekijk walnut</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hard Maple card -->
+      <div class="material-card anim-fade-up delay-2">
+        <div class="material-card__media curtain">
+          {%- if section.settings.maple_image != blank -%}
+            <img src="{{ section.settings.maple_image | image_url: width: 900 }}"
+                 alt="Hard Maple snijplank" width="900" height="560" loading="lazy">
+          {%- else -%}
+            <div class="placeholder-img" style="aspect-ratio:16/10">
+              {{ 'collection-2' | placeholder_svg_tag }}
+            </div>
+          {%- endif -%}
+        </div>
+        <div class="material-card__body">
+          <span class="material-card__eyebrow">{{ section.settings.maple_eyebrow | default: 'Licht & tijdloos' }}</span>
+          <h3 class="material-card__title">{{ section.settings.maple_title | default: 'Hard Maple' }}</h3>
+          <p class="material-card__text">{{ section.settings.maple_text | default: 'Warm blond-wit met een strakke, fijne nerf. Hard Maple is een van de hardste houtsoorten ter wereld — extreem duurzaam en hygiënisch.' }}</p>
+          <ul class="material-card__features">
+            <li class="material-card__feature">Hartheid: 1450 lbf (Janka)</li>
+            <li class="material-card__feature">Kleur: Crème-wit tot lichtbruin</li>
+            <li class="material-card__feature">Nerf: Fijn en gelijkmatig</li>
+            <li class="material-card__feature">Ideaal voor: dagelijks gebruik & professionele keukens</li>
+          </ul>
+          <div style="margin-top:2rem">
+            <a href="/collections/hard-maple" class="btn btn--outline btn--sm">Bekijk hard maple</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Materialen",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Label", "default": "Materialen" },
+    { "type": "text", "id": "heading", "label": "Titel", "default": "Walnut vs. Hard Maple" },
+    { "type": "textarea", "id": "subtitle", "label": "Subtitel" },
+    { "type": "header", "content": "Walnut" },
+    { "type": "image_picker", "id": "walnut_image", "label": "Walnut afbeelding" },
+    { "type": "text", "id": "walnut_eyebrow", "label": "Label", "default": "Donker & dramatisch" },
+    { "type": "text", "id": "walnut_title", "label": "Titel", "default": "Europees Walnut" },
+    { "type": "textarea", "id": "walnut_text", "label": "Omschrijving" },
+    { "type": "header", "content": "Hard Maple" },
+    { "type": "image_picker", "id": "maple_image", "label": "Maple afbeelding" },
+    { "type": "text", "id": "maple_eyebrow", "label": "Label", "default": "Licht & tijdloos" },
+    { "type": "text", "id": "maple_title", "label": "Titel", "default": "Hard Maple" },
+    { "type": "textarea", "id": "maple_text", "label": "Omschrijving" }
+  ],
+  "presets": [{ "name": "Materialen vergelijking" }]
+}
+{% endschema %}

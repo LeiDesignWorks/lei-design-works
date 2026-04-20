@@ -1,0 +1,44 @@
+{%- if section.settings.show_announcement and section.settings.announcement_text != blank -%}
+  <div
+    id="AnnouncementBar-{{ section.id }}"
+    class="announcement-bar"
+    role="region"
+    aria-label="Announcement"
+  >
+    <div class="announcement-bar__inner container">
+      {%- if section.settings.announcement_link != blank -%}
+        <a href="{{ section.settings.announcement_link }}" class="announcement-bar__link">
+          {{ section.settings.announcement_text }}
+        </a>
+      {%- else -%}
+        <p class="announcement-bar__text">{{ section.settings.announcement_text }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "class": "announcement-bar-section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_announcement",
+      "label": "Show announcement",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "announcement_text",
+      "label": "Announcement text",
+      "default": "Free shipping on orders over €150 — handcrafted in limited batches."
+    },
+    {
+      "type": "url",
+      "id": "announcement_link",
+      "label": "Announcement link"
+    }
+  ]
+}
+{% endschema %}

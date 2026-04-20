@@ -1,0 +1,104 @@
+{%- assign current_product = product -%}
+
+<div class="product-tabs-section">
+
+  <!-- Tab navigatie -->
+  <nav class="product-tabs__nav" role="tablist" aria-label="Productinformatie">
+    <button
+      class="product-tab-btn is-active"
+      role="tab"
+      data-tab="tab-description"
+      aria-selected="true"
+      aria-controls="tab-description"
+    >Beschrijving</button>
+    <button
+      class="product-tab-btn"
+      role="tab"
+      data-tab="tab-material"
+      aria-selected="false"
+      aria-controls="tab-material"
+    >Materiaal & Verzorging</button>
+    <button
+      class="product-tab-btn"
+      role="tab"
+      data-tab="tab-shipping"
+      aria-selected="false"
+      aria-controls="tab-shipping"
+    >Verzending & Retour</button>
+  </nav>
+
+  <!-- Beschrijving -->
+  <div id="tab-description" class="product-tab-panel is-active" role="tabpanel" tabindex="0">
+    <div class="product-tab-panel__content anim-fade-up">
+      {%- if current_product.description != blank -%}
+        {{ current_product.description }}
+      {%- else -%}
+        <h3>Over dit product</h3>
+        <p>
+          Elk stuk wordt individueel vervaardigd met een combinatie van CNC-precisie en ambachtelijke
+          handafwerking. De plank wordt gesneden, geschuurd tot 400-korrel en afgewerkt met een
+          voedingsveilige olie die het hout beschermt en de nerf prachtig laat uitkomen.
+        </p>
+        <h3>Afmetingen</h3>
+        <ul>
+          <li>Small: 25 x 18 x 2,5 cm — ideaal voor kaas en brood</li>
+          <li>Medium: 38 x 25 x 3 cm — veelzijdig dagelijks gebruik</li>
+          <li>Large: 50 x 35 x 3,5 cm — chef's plank voor intensief gebruik</li>
+        </ul>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <!-- Materiaal & Verzorging -->
+  <div id="tab-material" class="product-tab-panel" role="tabpanel" tabindex="0">
+    <div class="product-tab-panel__content anim-fade-up">
+      <h3>Materiaal</h3>
+      <p>
+        Wij gebruiken uitsluitend Europees walnut en Noord-Amerikaans hard maple — beide
+        FSC-gecertificeerd. Het hout wordt geselecteerd op nerf, kleur en dichtheid voordat
+        het de werkplaats binnenkomt.
+      </p>
+      <h3>Dagelijkse verzorging</h3>
+      <ul>
+        <li>Was met warm water en milde zeep. Nooit in de vaatwasser.</li>
+        <li>Droog direct af na gebruik — laat niet weken in water.</li>
+        <li>Bewaar op een droge plek, niet direct in de zon.</li>
+      </ul>
+      <h3>Periodiek onderhoud</h3>
+      <ul>
+        <li>Breng elke 1–2 maanden een dunne laag ons houtonderhoudsolie aan.</li>
+        <li>Laat 30 minuten intrekken en wrijf droog met een schone doek.</li>
+        <li>Bij krassen: schuur licht met 220-korrel schuurpapier mee de nerf in, olie daarna opnieuw.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Verzending & Retour -->
+  <div id="tab-shipping" class="product-tab-panel" role="tabpanel" tabindex="0">
+    <div class="product-tab-panel__content anim-fade-up">
+      <h3>Verzending</h3>
+      <ul>
+        <li>Bestellingen worden verwerkt binnen 1–2 werkdagen.</li>
+        <li>Levertijd Nederland: 1–3 werkdagen.</li>
+        <li>Levertijd België & Duitsland: 2–5 werkdagen.</li>
+        <li>Gratis standaardverzending bij bestellingen vanaf €75.</li>
+        <li>Expressverzending beschikbaar voor een meerprijs.</li>
+      </ul>
+      <h3>Retour & ruil</h3>
+      <ul>
+        <li>Retourneren is kosteloos binnen 30 dagen na ontvangst.</li>
+        <li>Product moet ongebruikt en in originele verpakking zijn.</li>
+        <li>Gepersonaliseerde producten (met gravure) kunnen niet worden geretourneerd.</li>
+        <li>Stuur een e-mail naar info@leidesignworks.nl om een retour aan te melden.</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Producttabbladen",
+  "settings": []
+}
+{% endschema %}

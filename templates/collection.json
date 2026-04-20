@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "collection-grid": {
+      "type": "collection-grid",
+      "settings": {
+        "products_per_page": 12
+      }
+    }
+  },
+  "order": ["collection-grid"]
+}

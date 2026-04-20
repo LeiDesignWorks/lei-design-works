@@ -1,0 +1,135 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Lei Design Works",
+    "theme_author": "Lei Design Works",
+    "theme_version": "1.0.0",
+    "theme_documentation_url": "https://leidesignworks.nl",
+    "theme_support_url": "https://leidesignworks.nl/pages/contact"
+  },
+  {
+    "name": "Algemeen",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon"
+      }
+    ]
+  },
+  {
+    "name": "Kleuren",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Achtergrondkleuren"
+      },
+      {
+        "type": "color",
+        "id": "color_bg_primary",
+        "label": "Achtergrond primair",
+        "default": "#111111"
+      },
+      {
+        "type": "color",
+        "id": "color_bg_secondary",
+        "label": "Achtergrond secundair",
+        "default": "#1e1e1e"
+      },
+      {
+        "type": "header",
+        "content": "Tekstkleuren"
+      },
+      {
+        "type": "color",
+        "id": "color_text_primary",
+        "label": "Tekst primair",
+        "default": "#f5f0eb"
+      },
+      {
+        "type": "color",
+        "id": "color_text_secondary",
+        "label": "Tekst secundair",
+        "default": "#a09990"
+      },
+      {
+        "type": "header",
+        "content": "Accentkleuren"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "Accent / CTA",
+        "default": "#c8a96e"
+      },
+      {
+        "type": "color",
+        "id": "color_accent_hover",
+        "label": "Accent hover",
+        "default": "#b8956a"
+      },
+      {
+        "type": "color",
+        "id": "color_border",
+        "label": "Rand",
+        "default": "#2e2e2e"
+      }
+    ]
+  },
+  {
+    "name": "Typografie",
+    "settings": [
+      {
+        "type": "range",
+        "id": "body_font_size",
+        "min": 14,
+        "max": 18,
+        "step": 1,
+        "unit": "px",
+        "label": "Basis lettergrootte",
+        "default": 16
+      },
+      {
+        "type": "range",
+        "id": "heading_line_height",
+        "min": 10,
+        "max": 15,
+        "step": 1,
+        "unit": "0.1",
+        "label": "Koptekst regelafstand",
+        "default": 12
+      }
+    ]
+  },
+  {
+    "name": "Social media",
+    "settings": [
+      {
+        "type": "url",
+        "id": "social_instagram",
+        "label": "Instagram URL"
+      },
+      {
+        "type": "url",
+        "id": "social_pinterest",
+        "label": "Pinterest URL"
+      },
+      {
+        "type": "url",
+        "id": "social_facebook",
+        "label": "Facebook URL"
+      }
+    ]
+  },
+  {
+    "name": "Verzending",
+    "settings": [
+      {
+        "type": "number",
+        "id": "free_shipping_threshold",
+        "label": "Drempel gratis verzending (€)",
+        "default": 75
+      }
+    ]
+  }
+]

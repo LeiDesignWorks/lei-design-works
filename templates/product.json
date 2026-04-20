@@ -1,0 +1,23 @@
+{
+  "sections": {
+    "product-main": {
+      "type": "product-main",
+      "settings": {}
+    },
+    "product-tabs": {
+      "type": "product-tabs",
+      "settings": {}
+    },
+    "related-products": {
+      "type": "related-products",
+      "settings": {
+        "products_count": 3
+      }
+    }
+  },
+  "order": [
+    "product-main",
+    "product-tabs",
+    "related-products"
+  ]
+}

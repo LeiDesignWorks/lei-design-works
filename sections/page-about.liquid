@@ -1,0 +1,144 @@
+<!-- ABOUT HERO -->
+<div class="about-hero">
+  <div class="container">
+    <span class="section-heading__eyebrow anim-fade-up">Ons verhaal</span>
+    <h1 class="anim-fade-up delay-1">{{ section.settings.heading | default: 'Ambacht ontmoet precisie' }}</h1>
+    <p style="max-width:580px;margin:1.5rem auto 0;font-size:clamp(1rem,1.8vw,1.2rem)" class="anim-fade-up delay-2">
+      {{ section.settings.subtitle | default: 'Wij geloven dat de beste tools de meest eenvoudige zijn — gemaakt van natuur, afgewerkt met zorg.' }}
+    </p>
+  </div>
+</div>
+
+<!-- STORY SECTION -->
+<section class="about-story">
+  <div class="container">
+    <div class="about-story__grid">
+
+      <div class="anim-fade-left">
+        <span class="section-heading__eyebrow">Wie wij zijn</span>
+        <h2 style="margin:1rem 0 1.5rem">{{ section.settings.story_heading | default: 'Begonnen in een kleine werkplaats' }}</h2>
+        <p style="margin-bottom:1.5rem">{{ section.settings.story_text1 | default: 'Lei Design Works begon als een passieproject. Wat begon als het maken van één snijplank voor een vriend groeide uit tot een volledig merk dat luxe keuken-ambacht naar Nederlandse huishoudens brengt.' }}</p>
+        <p>{{ section.settings.story_text2 | default: 'Onze CNC-machine geeft ons de precisie om complexe geometrieën te snijden die met de hand onmogelijk zijn. Maar de olie, het schuren en de afwerking? Dat doen we nog altijd met de hand, stuk voor stuk.' }}</p>
+      </div>
+
+      <div class="curtain anim-fade-right">
+        {%- if section.settings.story_image != blank -%}
+          <img
+            src="{{ section.settings.story_image | image_url: width: 900 }}"
+            alt="{{ section.settings.story_image.alt | default: 'Werkplaats Lei Design Works' }}"
+            style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--radius-lg)"
+            width="900"
+            height="1125"
+            loading="lazy"
+          >
+        {%- else -%}
+          <div class="placeholder-img" style="aspect-ratio:4/5;border-radius:var(--radius-lg)">
+            {{ 'collection-1' | placeholder_svg_tag }}
+          </div>
+        {%- endif -%}
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- VALUES BAR -->
+<section style="background:var(--color-bg-secondary);border-top:1px solid var(--color-border);border-bottom:1px solid var(--color-border);padding:var(--space-16) 0">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;text-align:center" data-stagger="0.15" data-stagger-anim="anim-fade-up">
+      <div style="padding:2rem">
+        <div style="width:52px;height:52px;border-radius:50%;background:rgba(200,169,110,0.08);border:1px solid rgba(200,169,110,0.2);display:flex;align-items:center;justify-content:center;color:var(--color-accent);margin:0 auto 1.5rem">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        </div>
+        <h3 style="font-size:1.1rem;margin-bottom:0.75rem">Passie voor het vak</h3>
+        <p style="font-size:0.88rem">Elke plank draagt onze persoonlijke handtekening. Geen massaproductie, geen compromissen.</p>
+      </div>
+      <div style="padding:2rem">
+        <div style="width:52px;height:52px;border-radius:50%;background:rgba(200,169,110,0.08);border:1px solid rgba(200,169,110,0.2);display:flex;align-items:center;justify-content:center;color:var(--color-accent);margin:0 auto 1.5rem">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M11 20A7 7 0 014.07 7.4C5.8 4.7 9 3 12 3c4.97 0 9 4.03 9 9s-4.03 9-9 9z"/><path d="M11 20V12"/><path d="M11 12c-1.9-1.9-3-4.5-3-7"/></svg>
+        </div>
+        <h3 style="font-size:1.1rem;margin-bottom:0.75rem">Duurzame keuzes</h3>
+        <p style="font-size:0.88rem">FSC-gecertificeerd hout, lokale leveranciers, minimale verspilling. Wij denken aan morgen.</p>
+      </div>
+      <div style="padding:2rem">
+        <div style="width:52px;height:52px;border-radius:50%;background:rgba(200,169,110,0.08);border:1px solid rgba(200,169,110,0.2);display:flex;align-items:center;justify-content:center;color:var(--color-accent);margin:0 auto 1.5rem">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32"/></svg>
+        </div>
+        <h3 style="font-size:1.1rem;margin-bottom:0.75rem">Tijdloze kwaliteit</h3>
+        <p style="font-size:0.88rem">Wij bouwen producten die decennia meegaan, niet seizoenen. Kwaliteit boven kwantiteit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS SECTION -->
+<section class="about-process">
+  <div class="container">
+    <div class="section-heading anim-fade-up">
+      <span class="section-heading__eyebrow">Ons werkproces</span>
+      <h2 class="section-heading__title">Van boom tot tafel</h2>
+      <p class="section-heading__subtitle">Elk stuk doorloopt drie zorgvuldige fasen voordat het jouw deur binnenkomt.</p>
+    </div>
+
+    <div class="process-steps">
+      <div class="process-step anim-fade-up delay-1">
+        <div class="process-step__num">01</div>
+        <h3 class="process-step__title">Ontwerp & selectie</h3>
+        <p class="process-step__text">
+          We selecteren elk stuk hout met de hand op nerf, kleur en dichtheid.
+          Daarna wordt het ontwerp geprogrammeerd in onze CNC-software — tot op de millimeter nauwkeurig.
+        </p>
+      </div>
+      <div class="process-step anim-fade-up delay-2">
+        <div class="process-step__num">02</div>
+        <h3 class="process-step__title">CNC-precisie</h3>
+        <p class="process-step__text">
+          Onze CNC-freesmachine snijdt de contouren, profielen en eventuele gravures met absolute nauwkeurigheid.
+          De machine werkt terwijl wij toezicht houden op elk detail.
+        </p>
+      </div>
+      <div class="process-step anim-fade-up delay-3">
+        <div class="process-step__num">03</div>
+        <h3 class="process-step__title">Handafwerking</h3>
+        <p class="process-step__text">
+          Het stuk wordt geschuurd tot 400-korrel voor een zijdezachte oppervlakte.
+          Daarna oliën we met voedingsveilige houtbeschermingsolie en laten het 24 uur harden.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM / CTA -->
+<section style="background:var(--color-bg-primary);padding:var(--space-24) 0;text-align:center;border-top:1px solid var(--color-border)">
+  <div class="container">
+    <div style="max-width:600px;margin:0 auto">
+      <span class="section-heading__eyebrow anim-fade-up">Aan de slag?</span>
+      <h2 class="anim-fade-up delay-1" style="margin:1rem 0 1.5rem">Maak deel uit van ons verhaal</h2>
+      <p class="anim-fade-up delay-2" style="margin-bottom:2.5rem">
+        Bestel jouw eerste Lei Design plank en ontdek het verschil dat ambacht maakt.
+        Of neem contact op voor een gepersonaliseerde gravure.
+      </p>
+      <div style="display:flex;justify-content:center;gap:1rem;flex-wrap:wrap" class="anim-fade-up delay-3">
+        <a href="/collections/all" class="btn btn--primary btn--lg">Bekijk collectie</a>
+        <a href="/pages/contact" class="btn btn--secondary btn--lg">Contact opnemen</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Over ons pagina",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Hero titel", "default": "Ambacht ontmoet precisie" },
+    { "type": "textarea", "id": "subtitle", "label": "Hero ondertitel" },
+    { "type": "text", "id": "story_heading", "label": "Verhaal titel", "default": "Begonnen in een kleine werkplaats" },
+    { "type": "textarea", "id": "story_text1", "label": "Verhaal tekst 1" },
+    { "type": "textarea", "id": "story_text2", "label": "Verhaal tekst 2" },
+    { "type": "image_picker", "id": "story_image", "label": "Verhaal afbeelding" }
+  ],
+  "presets": [{ "name": "Over ons" }]
+}
+{% endschema %}

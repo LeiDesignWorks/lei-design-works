@@ -1,0 +1,114 @@
+<section class="usps-section">
+  <div class="container">
+    <div class="usps-grid" data-stagger="0.12" data-stagger-anim="anim-fade-up">
+
+      {%- for block in section.blocks -%}
+        <div class="usp-item" {{ block.shopify_attributes }}>
+          <div class="usp-item__icon" aria-hidden="true">
+            {%- case block.settings.icon -%}
+              {%- when 'handmade' -%}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M18 8h1a4 4 0 010 8h-1"/>
+                  <path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/>
+                  <line x1="6" y1="1" x2="6" y2="4"/>
+                  <line x1="10" y1="1" x2="10" y2="4"/>
+                  <line x1="14" y1="1" x2="14" y2="4"/>
+                </svg>
+              {%- when 'leaf' -%}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M11 20A7 7 0 014.07 7.4C5.8 4.7 9 3 12 3c4.97 0 9 4.03 9 9s-4.03 9-9 9z"/>
+                  <path d="M11 20V12"/>
+                  <path d="M11 12c-1.9-1.9-3-4.5-3-7"/>
+                </svg>
+              {%- when 'pencil' -%}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/>
+                  <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                </svg>
+              {%- when 'truck' -%}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <rect x="1" y="3" width="15" height="13"/>
+                  <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+                  <circle cx="5.5" cy="18.5" r="2.5"/>
+                  <circle cx="18.5" cy="18.5" r="2.5"/>
+                </svg>
+              {%- else -%}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+            {%- endcase -%}
+          </div>
+          <h3 class="usp-item__title">{{ block.settings.title }}</h3>
+          {%- if block.settings.text != blank -%}
+            <p class="usp-item__text">{{ block.settings.text }}</p>
+          {%- endif -%}
+        </div>
+      {%- else -%}
+        <!-- Default USPs -->
+        <div class="usp-item anim-fade-up">
+          <div class="usp-item__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+          </div>
+          <h3 class="usp-item__title">100% handgemaakt</h3>
+          <p class="usp-item__text">Elk stuk wordt individueel met de hand afgewerkt en geolied.</p>
+        </div>
+        <div class="usp-item anim-fade-up delay-1">
+          <div class="usp-item__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 20A7 7 0 014.07 7.4C5.8 4.7 9 3 12 3c4.97 0 9 4.03 9 9s-4.03 9-9 9z"/><path d="M11 20V12"/><path d="M11 12c-1.9-1.9-3-4.5-3-7"/></svg>
+          </div>
+          <h3 class="usp-item__title">FSC-gecertificeerd</h3>
+          <p class="usp-item__text">Duurzaam hout met FSC-certificering voor een bewuste keuze.</p>
+        </div>
+        <div class="usp-item anim-fade-up delay-2">
+          <div class="usp-item__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          </div>
+          <h3 class="usp-item__title">Persoonlijke gravure</h3>
+          <p class="usp-item__text">Voeg een persoonlijke boodschap of naam toe aan je plank.</p>
+        </div>
+        <div class="usp-item anim-fade-up delay-3">
+          <div class="usp-item__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </div>
+          <h3 class="usp-item__title">Gratis verzending</h3>
+          <p class="usp-item__text">Gratis verzending bij bestellingen vanaf €75 binnen Nederland.</p>
+        </div>
+      {%- endfor -%}
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "USP balk",
+  "tag": "section",
+  "max_blocks": 6,
+  "blocks": [
+    {
+      "type": "usp",
+      "name": "USP item",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icoon", "options": [
+          { "value": "handmade", "label": "Handgemaakt" },
+          { "value": "leaf", "label": "Blad (duurzaam)" },
+          { "value": "pencil", "label": "Potlood (gravure)" },
+          { "value": "truck", "label": "Vrachtwagen (verzending)" },
+          { "value": "check", "label": "Vinkje" }
+        ], "default": "check" },
+        { "type": "text", "id": "title", "label": "Titel", "default": "USP titel" },
+        { "type": "textarea", "id": "text", "label": "Tekst", "default": "Korte omschrijving van dit voordeel." }
+      ]
+    }
+  ],
+  "presets": [{
+    "name": "USP balk",
+    "blocks": [
+      { "type": "usp", "settings": { "icon": "handmade", "title": "100% handgemaakt", "text": "Elk stuk wordt individueel met de hand afgewerkt en geolied." } },
+      { "type": "usp", "settings": { "icon": "leaf", "title": "FSC-gecertificeerd", "text": "Duurzaam hout met FSC-certificering voor een bewuste keuze." } },
+      { "type": "usp", "settings": { "icon": "pencil", "title": "Persoonlijke gravure", "text": "Voeg een persoonlijke boodschap of naam toe aan je plank." } },
+      { "type": "usp", "settings": { "icon": "truck", "title": "Gratis verzending", "text": "Gratis verzending bij bestellingen vanaf €75 binnen Nederland." } }
+    ]
+  }]
+}
+{% endschema %}

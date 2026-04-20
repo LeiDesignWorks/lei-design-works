@@ -1,0 +1,156 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "eyebrow": "Handgemaakt in Nederland",
+        "heading": "Handgemaakt met <em>precisie</em>",
+        "subtitle": "CNC-afgewerkte snijplanken van walnut en hard maple. Elk stuk gemaakt om een leven lang mee te gaan.",
+        "cta_label": "Ontdek de collectie",
+        "cta_url": "/collections/all",
+        "cta2_label": "Ons verhaal",
+        "cta2_url": "/pages/over-ons"
+      }
+    },
+    "intro": {
+      "type": "intro",
+      "settings": {
+        "eyebrow": "Ons verhaal",
+        "heading": "Gemaakt met precisie, voor een leven lang",
+        "text": "Bij Lei Design Works geloven we dat een snijplank meer is dan een keukenaccessoire. Het is een stuk ambacht dat generaties lang meegaat. Elke plank wordt met de hand afgewerkt nadat onze CNC-machine de exacte contouren heeft gesneden — een combinatie van moderne precisie en traditionele timmervakkennis.",
+        "cta_label": "Lees ons verhaal",
+        "cta_url": "/pages/over-ons"
+      }
+    },
+    "featured-products": {
+      "type": "featured-products",
+      "settings": {
+        "eyebrow": "Onze producten",
+        "heading": "Uitgelichte snijplanken",
+        "subtitle": "Handgemaakt van het finest hout, klaar voor dagelijks gebruik.",
+        "products_count": 3,
+        "cta_label": "Bekijk alle producten",
+        "cta_url": "/collections/all"
+      }
+    },
+    "usps": {
+      "type": "usps",
+      "blocks": {
+        "usp-1": {
+          "type": "usp",
+          "settings": {
+            "icon": "handmade",
+            "title": "100% handgemaakt",
+            "text": "Elk stuk wordt individueel met de hand afgewerkt en geolied."
+          }
+        },
+        "usp-2": {
+          "type": "usp",
+          "settings": {
+            "icon": "leaf",
+            "title": "FSC-gecertificeerd",
+            "text": "Duurzaam hout met FSC-certificering voor een bewuste keuze."
+          }
+        },
+        "usp-3": {
+          "type": "usp",
+          "settings": {
+            "icon": "pencil",
+            "title": "Persoonlijke gravure",
+            "text": "Voeg een persoonlijke boodschap of naam toe aan je plank."
+          }
+        },
+        "usp-4": {
+          "type": "usp",
+          "settings": {
+            "icon": "truck",
+            "title": "Gratis verzending",
+            "text": "Gratis verzending bij bestellingen vanaf €75 binnen Nederland."
+          }
+        }
+      },
+      "block_order": ["usp-1", "usp-2", "usp-3", "usp-4"]
+    },
+    "materials": {
+      "type": "materials",
+      "settings": {
+        "eyebrow": "Materialen",
+        "heading": "Walnut vs. Hard Maple",
+        "subtitle": "Twee uitzonderlijke houtsoorten, elk met eigen karakter en warmte."
+      }
+    },
+    "reviews": {
+      "type": "reviews",
+      "blocks": {
+        "review-1": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "text": "Ik geef dit cadeau al drie jaar aan mensen die van koken houden. Elke keer weer een voltreffer. De kwaliteit is echt uitzonderlijk.",
+            "name": "Sophie van der Berg",
+            "location": "Amsterdam"
+          }
+        },
+        "review-2": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "text": "Mijn naam laten graveren was een geweldige keuze. De plank ligt perfect in de hand en ziet er na twee jaar nog uit als nieuw.",
+            "name": "Thomas Krul",
+            "location": "Rotterdam"
+          }
+        },
+        "review-3": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "text": "De verpakking alleen al was een cadeau-ervaring. Snelle levering, prachtig product. Ik heb inmiddels al drie planken.",
+            "name": "Mieke Janssen",
+            "location": "Utrecht"
+          }
+        }
+      },
+      "block_order": ["review-1", "review-2", "review-3"]
+    },
+    "counters": {
+      "type": "counters",
+      "blocks": {
+        "counter-1": {
+          "type": "counter",
+          "settings": { "number": "500", "suffix": "+", "label": "Verkochte snijplanken" }
+        },
+        "counter-2": {
+          "type": "counter",
+          "settings": { "number": "4.9", "suffix": "★", "label": "Gemiddelde beoordeling" }
+        },
+        "counter-3": {
+          "type": "counter",
+          "settings": { "number": "100", "suffix": "%", "label": "Handafwerking" }
+        }
+      },
+      "block_order": ["counter-1", "counter-2", "counter-3"]
+    },
+    "cta-banner": {
+      "type": "cta-banner",
+      "settings": {
+        "eyebrow": "Klaar om te bestellen?",
+        "heading": "Geef iets bijzonders. Geef iets blijvends.",
+        "text": "Elk stuk wordt met zorg ingepakt en snel verzonden. Personaliseer met een gravure voor een onvergetelijk cadeau.",
+        "cta_label": "Ontdek de collectie",
+        "cta_url": "/collections/all",
+        "cta2_label": "Neem contact op",
+        "cta2_url": "/pages/contact"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "intro",
+    "featured-products",
+    "usps",
+    "materials",
+    "reviews",
+    "counters",
+    "cta-banner"
+  ]
+}

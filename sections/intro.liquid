@@ -1,0 +1,57 @@
+<section class="intro-section section--xl">
+  <div class="container">
+    <div class="intro-section__grid">
+
+      <!-- Content -->
+      <div class="intro-section__content">
+        <span class="intro-section__eyebrow anim-fade-up">
+          {{ section.settings.eyebrow | default: 'Ons verhaal' }}
+        </span>
+        <h2 class="intro-section__title anim-fade-up delay-1">
+          {{ section.settings.heading | default: 'Gemaakt met precisie, voor een leven lang' }}
+        </h2>
+        <p class="intro-section__text anim-fade-up delay-2">
+          {{ section.settings.text | default: 'Bij Lei Design Works geloven we dat een snijplank meer is dan een keukenaccessoire. Elk stuk wordt met de hand afgewerkt nadat onze CNC-machine de exacte contouren heeft gesneden — een combinatie van moderne precisie en traditionele timmervakkennis.' }}
+        </p>
+        <a href="{{ section.settings.cta_url | default: '/pages/over-ons' }}" class="btn btn--outline anim-fade-up delay-3">
+          {{ section.settings.cta_label | default: 'Lees ons verhaal' }}
+        </a>
+      </div>
+
+      <!-- Image -->
+      <div class="intro-section__image-wrap">
+        <div class="intro-section__image curtain anim-fade-right">
+          {%- if section.settings.image != blank -%}
+            <img
+              src="{{ section.settings.image | image_url: width: 900 }}"
+              alt="{{ section.settings.image.alt | default: 'Lei Design Works ambacht' }}"
+              width="900" height="1125" loading="lazy"
+            >
+          {%- else -%}
+            <div class="placeholder-img" style="aspect-ratio:4/5">
+              {{ 'collection-2' | placeholder_svg_tag }}
+            </div>
+          {%- endif -%}
+        </div>
+        <div class="intro-section__image-border" aria-hidden="true"></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Introductie",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Label", "default": "Ons verhaal" },
+    { "type": "text", "id": "heading", "label": "Titel", "default": "Gemaakt met precisie, voor een leven lang" },
+    { "type": "textarea", "id": "text", "label": "Tekst", "default": "Bij Lei Design Works geloven we dat een snijplank meer is dan een keukenaccessoire." },
+    { "type": "image_picker", "id": "image", "label": "Afbeelding" },
+    { "type": "text", "id": "cta_label", "label": "Knoptekst", "default": "Lees ons verhaal" },
+    { "type": "url", "id": "cta_url", "label": "Knop link" }
+  ],
+  "presets": [{ "name": "Introductie" }]
+}
+{% endschema %}

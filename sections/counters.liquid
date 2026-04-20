@@ -1,0 +1,62 @@
+<section class="counters-section">
+  <div class="container">
+    <div class="counters-grid" data-stagger="0.15" data-stagger-anim="anim-scale-up">
+
+      {%- for block in section.blocks -%}
+        <div class="counter-item" {{ block.shopify_attributes }}>
+          <div
+            class="counter-item__value"
+            data-target="{{ block.settings.number }}"
+            data-prefix="{{ block.settings.prefix }}"
+            data-suffix="{{ block.settings.suffix }}"
+          >
+            {{ block.settings.prefix }}{{ block.settings.number }}{{ block.settings.suffix }}
+          </div>
+          <p class="counter-item__label">{{ block.settings.label }}</p>
+        </div>
+      {%- else -%}
+        <div class="counter-item anim-scale-up">
+          <div class="counter-item__value" data-target="500" data-suffix="+">500+</div>
+          <p class="counter-item__label">Verkochte snijplanken</p>
+        </div>
+        <div class="counter-item anim-scale-up delay-1">
+          <div class="counter-item__value" data-target="4.9" data-suffix="★">4.9★</div>
+          <p class="counter-item__label">Gemiddelde beoordeling</p>
+        </div>
+        <div class="counter-item anim-scale-up delay-2">
+          <div class="counter-item__value" data-target="100" data-suffix="%">100%</div>
+          <p class="counter-item__label">Handafwerking</p>
+        </div>
+      {%- endfor -%}
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Statistieken teller",
+  "tag": "section",
+  "max_blocks": 4,
+  "blocks": [
+    {
+      "type": "counter",
+      "name": "Statistiek",
+      "settings": [
+        { "type": "text", "id": "prefix", "label": "Prefix (bijv. €)" },
+        { "type": "text", "id": "number", "label": "Getal", "default": "500" },
+        { "type": "text", "id": "suffix", "label": "Suffix (bijv. +, %)", "default": "+" },
+        { "type": "text", "id": "label", "label": "Label", "default": "Tevreden klanten" }
+      ]
+    }
+  ],
+  "presets": [{
+    "name": "Statistieken",
+    "blocks": [
+      { "type": "counter", "settings": { "number": "500", "suffix": "+", "label": "Verkochte snijplanken" } },
+      { "type": "counter", "settings": { "number": "4.9", "suffix": "★", "label": "Gemiddelde beoordeling" } },
+      { "type": "counter", "settings": { "number": "100", "suffix": "%", "label": "Handafwerking" } }
+    ]
+  }]
+}
+{% endschema %}

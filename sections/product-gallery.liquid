@@ -1,0 +1,94 @@
+{%- assign current_product = product -%}
+
+<div class="product-gallery">
+
+  <!-- Main image -->
+  <div class="product-gallery__main curtain" id="product-gallery-main">
+    {%- if current_product.featured_image != blank -%}
+      <img
+        id="product-main-img"
+        src="{{ current_product.featured_image | image_url: width: 900 }}"
+        srcset="{{ current_product.featured_image | image_url: width: 600 }} 600w,
+                {{ current_product.featured_image | image_url: width: 900 }} 900w"
+        sizes="(max-width: 820px) 100vw, 50vw"
+        alt="{{ current_product.featured_image.alt | default: current_product.title | escape }}"
+        width="900"
+        height="900"
+        loading="eager"
+        fetchpriority="high"
+      >
+    {%- else -%}
+      <div class="placeholder-img" style="aspect-ratio:1">
+        {{ 'product-1' | placeholder_svg_tag }}
+      </div>
+    {%- endif -%}
+  </div>
+
+  <!-- Thumbnails -->
+  {%- if current_product.images.size > 1 -%}
+    <div class="product-gallery__thumbs" role="list" aria-label="Productafbeeldingen">
+      {%- for image in current_product.images limit: 8 -%}
+        <button
+          class="product-gallery__thumb{% if forloop.first %} is-active{% endif %}"
+          data-src="{{ image | image_url: width: 900 }}"
+          data-alt="{{ image.alt | default: current_product.title | escape }}"
+          aria-label="Afbeelding {{ forloop.index }}"
+          role="listitem"
+        >
+          <img
+            src="{{ image | image_url: width: 160 }}"
+            alt="{{ image.alt | default: current_product.title | escape }}"
+            width="80"
+            height="80"
+            loading="lazy"
+          >
+        </button>
+      {%- endfor -%}
+    </div>
+  {%- else -%}
+    <!-- Placeholder thumbs for demo -->
+    <div class="product-gallery__thumbs">
+      {%- for i in (1..4) -%}
+        <div class="product-gallery__thumb{% if forloop.first %} is-active{% endif %}">
+          <div class="placeholder-img" style="aspect-ratio:1">{{ 'product-' | append: i | placeholder_svg_tag }}</div>
+        </div>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+
+</div>
+
+<script>
+  // Wire up thumb click handlers (supplement animations.js for SSR-rendered thumbs)
+  document.addEventListener('DOMContentLoaded', function() {
+    var thumbs  = document.querySelectorAll('.product-gallery__thumb');
+    var mainImg = document.getElementById('product-main-img');
+    if (!thumbs.length || !mainImg) return;
+
+    thumbs.forEach(function(thumb) {
+      thumb.addEventListener('click', function() {
+        var src = thumb.dataset.src;
+        var alt = thumb.dataset.alt || '';
+        if (!src) return;
+        mainImg.style.opacity = '0';
+        mainImg.style.transform = 'scale(0.97)';
+        setTimeout(function() {
+          mainImg.src = src;
+          mainImg.alt = alt;
+          mainImg.style.opacity = '1';
+          mainImg.style.transform = 'scale(1)';
+        }, 220);
+        thumbs.forEach(function(t) { t.classList.remove('is-active'); });
+        thumb.classList.add('is-active');
+      });
+    });
+    mainImg.style.transition = 'opacity 0.22s ease, transform 0.22s ease';
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Productgalerij",
+  "settings": []
+}
+{% endschema %}

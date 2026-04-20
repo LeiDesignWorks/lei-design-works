@@ -1,0 +1,117 @@
+<div id="cart-drawer" class="cart-drawer" role="dialog" aria-modal="true" aria-label="Winkelwagen" aria-hidden="true">
+
+  <!-- Header -->
+  <div class="cart-drawer__header">
+    <h2 class="cart-drawer__title">Winkelwagen</h2>
+    <button class="cart-drawer__close" aria-label="Winkelwagen sluiten">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"/>
+        <line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Body — JS renders items here -->
+  <div class="cart-drawer__body">
+    {%- if cart.item_count == 0 -%}
+      <div class="cart-drawer__empty">
+        <svg class="cart-drawer__empty-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+        </svg>
+        <p>Je winkelwagen is nog leeg.</p>
+        <a href="/collections/all" class="btn btn--outline btn--sm">Bekijk collectie</a>
+      </div>
+    {%- else -%}
+      <div class="cart-items">
+        {%- for item in cart.items -%}
+          <div class="cart-item" data-key="{{ item.key }}">
+            <div class="cart-item__image">
+              {%- if item.image -%}
+                <img
+                  src="{{ item.image | image_url: width: 160 }}"
+                  alt="{{ item.image.alt | escape }}"
+                  width="80"
+                  height="80"
+                  loading="lazy"
+                >
+              {%- else -%}
+                <div class="placeholder-img">
+                  {{ 'product-1' | placeholder_svg_tag }}
+                </div>
+              {%- endif -%}
+            </div>
+            <div class="cart-item__info">
+              <p class="cart-item__title">{{ item.product.title }}</p>
+              {%- unless item.variant.title == 'Default Title' -%}
+                <p class="cart-item__variant">{{ item.variant.title }}</p>
+              {%- endunless -%}
+              {%- for prop in item.properties -%}
+                {%- unless prop.last == blank -%}
+                  <p class="cart-item__variant">{{ prop.first }}: {{ prop.last }}</p>
+                {%- endunless -%}
+              {%- endfor -%}
+              <div class="cart-item__qty">
+                <button class="cart-item__qty-btn" data-action="dec" data-key="{{ item.key }}" aria-label="Minder">−</button>
+                <span class="cart-item__qty-val">{{ item.quantity }}</span>
+                <button class="cart-item__qty-btn" data-action="inc" data-key="{{ item.key }}" aria-label="Meer">+</button>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:0.5rem">
+              <p class="cart-item__price">{{ item.final_line_price | money }}</p>
+              <button class="cart-item__remove" data-key="{{ item.key }}" aria-label="Verwijder {{ item.product.title }}">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+
+  <!-- Footer -->
+  <div class="cart-drawer__footer">
+
+    <!-- Gratis verzending progress -->
+    {%- assign free_threshold = 7500 -%}
+    {%- assign remaining = free_threshold | minus: cart.total_price -%}
+    <div class="cart-shipping-bar">
+      <p class="cart-shipping-bar__text">
+        {%- if remaining <= 0 -%}
+          <em>Gratis verzending</em> van toepassing!
+        {%- else -%}
+          Nog <em>{{ remaining | money }}</em> voor gratis verzending
+        {%- endif -%}
+      </p>
+      <div class="cart-shipping-bar__track" role="progressbar" aria-valuenow="{{ cart.total_price }}" aria-valuemax="{{ free_threshold }}">
+        {%- assign bar_pct = cart.total_price | times: 100 | divided_by: free_threshold -%}
+        {%- if bar_pct > 100 -%}{%- assign bar_pct = 100 -%}{%- endif -%}
+        <div class="cart-shipping-bar__fill" style="width:{{ bar_pct }}%"></div>
+      </div>
+    </div>
+
+    <!-- Subtotaal -->
+    <div class="cart-drawer__totals">
+      <div class="cart-drawer__subtotal">
+        <span class="cart-drawer__subtotal-label">Subtotaal</span>
+        <span class="cart-drawer__subtotal-price">{{ cart.total_price | money }}</span>
+      </div>
+    </div>
+
+    <!-- Checkout -->
+    <a href="/checkout" class="btn btn--primary btn--full btn--lg" id="cart-checkout-btn">
+      Afrekenen
+    </a>
+
+    <p class="cart-drawer__note">Belasting en verzendkosten berekend bij checkout</p>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Winkelwagen drawer",
+  "settings": []
+}
+{% endschema %}

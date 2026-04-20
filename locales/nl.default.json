@@ -1,0 +1,127 @@
+{
+  "general": {
+    "meta": {
+      "tags": "Getagged met \"{{ tags }}\"",
+      "page": "Pagina {{ page }}"
+    },
+    "404": {
+      "title": "Pagina niet gevonden",
+      "subtitle": "De pagina die je zoekt bestaat niet of is verplaatst.",
+      "cta": "Terug naar home"
+    },
+    "password_page": {
+      "login_form_heading": "Vul je wachtwoord in om toegang te krijgen",
+      "login_form_password_label": "Wachtwoord",
+      "login_form_password_placeholder": "Wachtwoord",
+      "login_form_submit": "Inloggen",
+      "storefront_password_incorrect": "Onjuist wachtwoord, probeer opnieuw.",
+      "admin_link_html": "Winkelbeheerder? <a href=\"/admin\" target=\"_blank\">Log in hier</a>"
+    }
+  },
+  "navigation": {
+    "home": "Home",
+    "collection": "Collectie",
+    "about": "Over ons",
+    "contact": "Contact",
+    "cart": "Winkelwagen"
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "In winkelwagen",
+      "sold_out": "Uitverkocht",
+      "unavailable": "Niet beschikbaar",
+      "on_sale": "Aanbieding",
+      "quantity": {
+        "label": "Aantal",
+        "input_label": "Aantal voor {{ product }}"
+      },
+      "description": "Omschrijving",
+      "sku": "Artikelnummer",
+      "vendor": "Merk"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Winkelwagen",
+      "empty": "Je winkelwagen is leeg.",
+      "continue_browsing_html": "<a href=\"/\">Verder winkelen</a>",
+      "subtotal": "Subtotaal",
+      "checkout": "Afrekenen",
+      "shipping": "Verzendkosten",
+      "tax_line_html": "Inclusief {{ tax_price }} BTW",
+      "free_shipping": "Gratis verzending",
+      "note": "Bestelnota",
+      "total": "Totaal"
+    },
+    "label": {
+      "product": "Product",
+      "price": "Prijs",
+      "quantity": "Aantal",
+      "total": "Totaal",
+      "remove": "Verwijderen"
+    }
+  },
+  "collections": {
+    "sorting": {
+      "title": "Sorteren op",
+      "best_selling": "Best verkocht",
+      "date_ascending": "Oudste eerst",
+      "date_descending": "Nieuwste eerst",
+      "price_ascending": "Prijs: laag naar hoog",
+      "price_descending": "Prijs: hoog naar laag",
+      "title_ascending": "A - Z",
+      "title_descending": "Z - A",
+      "manual": "Uitgelicht"
+    },
+    "filters": {
+      "title": "Filter",
+      "clear_all": "Alles wissen",
+      "results_count": "{{ count }} producten gevonden"
+    }
+  },
+  "customer": {
+    "login": {
+      "title": "Inloggen",
+      "email": "E-mailadres",
+      "password": "Wachtwoord",
+      "submit": "Inloggen",
+      "forgot_password": "Wachtwoord vergeten?"
+    },
+    "register": {
+      "title": "Account aanmaken",
+      "first_name": "Voornaam",
+      "last_name": "Achternaam",
+      "email": "E-mailadres",
+      "password": "Wachtwoord",
+      "submit": "Aanmaken"
+    },
+    "account": {
+      "title": "Mijn account",
+      "details": "Accountgegevens",
+      "view_order": "Bekijk bestelling",
+      "orders": "Bestellingen"
+    }
+  },
+  "contact": {
+    "form": {
+      "name": "Naam",
+      "email": "E-mailadres",
+      "phone": "Telefoonnummer",
+      "message": "Bericht",
+      "submit": "Verstuur bericht",
+      "post_success": "Bedankt voor je bericht! We nemen zo snel mogelijk contact op."
+    }
+  },
+  "accessibility": {
+    "skip_to_text": "Ga naar inhoud",
+    "close": "Sluiten",
+    "open_menu": "Menu openen",
+    "close_menu": "Menu sluiten",
+    "open_cart": "Winkelwagen openen",
+    "close_cart": "Winkelwagen sluiten",
+    "refresh_page": "Pagina vernieuwen om wijzigingen te zien",
+    "link_messages": {
+      "new_window": "Wordt geopend in een nieuw venster"
+    }
+  }
+}

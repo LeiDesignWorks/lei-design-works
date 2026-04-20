@@ -1,0 +1,60 @@
+{
+  "general": {
+    "password_page": {
+      "login_form_heading": "Enter using password",
+      "login_form_password_label": "Password",
+      "login_form_password_placeholder": "Your password",
+      "login_form_submit": "Enter",
+      "signup_form_email_label": "Email",
+      "signup_form_submit": "Notify me",
+      "signup_form_success": "We will send you an email right before we open!",
+      "meta_description": "This shop will be powered soon."
+    }
+  },
+  "accessibility": {
+    "skip_to_text_link": "Skip to content",
+    "close": "Close",
+    "link_messages": {
+      "new_window": "Opens in a new window."
+    },
+    "refresh_page": "Page updated."
+  },
+  "sections": {
+    "header": {
+      "name": "Header"
+    },
+    "footer": {
+      "name": "Footer"
+    },
+    "hero": {
+      "name": "Hero"
+    }
+  },
+  "templates": {
+    "cart": {
+      "general": {
+        "title": "Your cart",
+        "empty": "Your cart is empty",
+        "continue_shopping": "Continue shopping"
+      }
+    },
+    "collection": {
+      "general": {
+        "title": "Collection",
+        "sort_by_label": "Sort by",
+        "filter_by_label": "Filter",
+        "product_count_simple": {
+          "one": "{{ count }} product",
+          "other": "{{ count }} products"
+        }
+      }
+    },
+    "product": {
+      "general": {
+        "add_to_cart": "Add to cart",
+        "sold_out": "Sold out",
+        "unavailable": "Unavailable"
+      }
+    }
+  }
+}

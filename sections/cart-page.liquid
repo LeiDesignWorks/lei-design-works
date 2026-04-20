@@ -1,0 +1,89 @@
+<div style="padding-top:calc(var(--header-height) + 4rem);padding-bottom:6rem">
+  <div class="container">
+    <h1 class="anim-fade-up" style="margin-bottom:3rem">Winkelwagen</h1>
+
+    {%- if cart.item_count == 0 -%}
+      <div style="text-align:center;padding:6rem 0">
+        <p style="font-size:1.1rem;margin-bottom:2rem">Je winkelwagen is leeg.</p>
+        <a href="/collections/all" class="btn btn--primary">Bekijk onze collectie</a>
+      </div>
+    {%- else -%}
+      <div style="display:grid;grid-template-columns:1fr 380px;gap:4rem;align-items:start">
+
+        <!-- Cart items -->
+        <div>
+          {%- for item in cart.items -%}
+            <div style="display:grid;grid-template-columns:100px 1fr auto;gap:1.5rem;align-items:start;padding-bottom:2rem;margin-bottom:2rem;border-bottom:1px solid var(--color-border)">
+              <div style="aspect-ratio:1;border-radius:var(--radius);overflow:hidden;background:var(--color-placeholder)">
+                {%- if item.image -%}
+                  <img src="{{ item.image | image_url: width: 200 }}" alt="{{ item.image.alt | escape }}" style="width:100%;height:100%;object-fit:cover">
+                {%- endif -%}
+              </div>
+              <div>
+                <a href="{{ item.url }}" style="font-family:var(--font-heading);font-size:1.1rem;color:var(--color-text-primary);text-decoration:none;display:block;margin-bottom:0.5rem">{{ item.product.title }}</a>
+                {%- unless item.variant.title == 'Default Title' -%}
+                  <p style="font-size:0.8rem;color:var(--color-text-secondary);margin-bottom:0.5rem">{{ item.variant.title }}</p>
+                {%- endunless -%}
+                {%- for prop in item.properties -%}
+                  {%- unless prop.last == blank -%}
+                    <p style="font-size:0.8rem;color:var(--color-text-secondary)">{{ prop.first }}: {{ prop.last }}</p>
+                  {%- endunless -%}
+                {%- endfor -%}
+                <p style="font-size:0.8rem;color:var(--color-text-secondary);margin-top:0.5rem">Stuk: {{ item.price | money }}</p>
+              </div>
+              <div style="text-align:right">
+                <p style="font-family:var(--font-heading);font-size:1.1rem;color:var(--color-accent);margin-bottom:1rem">{{ item.final_line_price | money }}</p>
+                <a href="{{ item.url_to_remove }}" style="font-size:0.75rem;color:var(--color-text-secondary);text-decoration:none">Verwijderen</a>
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+
+        <!-- Order summary -->
+        <div style="background:var(--color-bg-secondary);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:2rem;position:sticky;top:calc(var(--header-height) + 2rem)">
+          <h2 style="font-size:1.2rem;margin-bottom:1.5rem">Besteloverzicht</h2>
+
+          <div style="display:flex;justify-content:space-between;margin-bottom:0.75rem;font-size:0.9rem">
+            <span style="color:var(--color-text-secondary)">Subtotaal</span>
+            <span>{{ cart.total_price | money }}</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:1.5rem;font-size:0.9rem">
+            <span style="color:var(--color-text-secondary)">Verzending</span>
+            <span>
+              {%- if cart.total_price >= 7500 -%}
+                <span style="color:var(--color-success)">Gratis</span>
+              {%- else -%}
+                Berekend bij checkout
+              {%- endif -%}
+            </span>
+          </div>
+
+          <div style="border-top:1px solid var(--color-border);padding-top:1.5rem;margin-bottom:1.5rem">
+            <div style="display:flex;justify-content:space-between;font-family:var(--font-heading);font-size:1.3rem">
+              <span>Totaal</span>
+              <span style="color:var(--color-accent)">{{ cart.total_price | money }}</span>
+            </div>
+            <p style="font-size:0.72rem;color:var(--color-text-secondary);margin-top:0.5rem">Inclusief BTW</p>
+          </div>
+
+          <a href="/checkout" class="btn btn--primary btn--full btn--lg" style="margin-bottom:1rem">Afrekenen</a>
+          <a href="/collections/all" class="btn btn--secondary btn--full">Verder winkelen</a>
+
+          {%- if cart.total_price < 7500 -%}
+            <p style="font-size:0.78rem;color:var(--color-text-secondary);margin-top:1rem;text-align:center">
+              Nog <strong style="color:var(--color-accent)">{{ 7500 | minus: cart.total_price | money }}</strong> voor gratis verzending
+            </p>
+          {%- endif -%}
+        </div>
+
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Winkelwagenpagina",
+  "settings": []
+}
+{% endschema %}

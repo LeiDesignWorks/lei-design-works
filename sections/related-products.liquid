@@ -1,0 +1,65 @@
+{%- assign current_product = product -%}
+{%- assign related_limit = section.settings.products_count | default: 3 -%}
+
+{%- assign related_collection = current_product.collections.first -%}
+
+{%- if related_collection != blank and related_collection.products_count > 1 -%}
+<section class="section" style="background:var(--color-bg-secondary);border-top:1px solid var(--color-border)">
+  <div class="container">
+
+    <div class="section-heading anim-fade-up">
+      <span class="section-heading__eyebrow">Misschien ook interessant</span>
+      <h2 class="section-heading__title">Gerelateerde producten</h2>
+    </div>
+
+    <div class="product-grid" data-stagger="0.1" data-stagger-anim="anim-fade-up">
+      {%- for related_product in related_collection.products limit: related_limit -%}
+        {%- unless related_product.id == current_product.id -%}
+          {%- render 'product-card', product: related_product -%}
+        {%- endunless -%}
+      {%- endfor -%}
+    </div>
+
+  </div>
+</section>
+{%- else -%}
+<!-- Demo related products -->
+<section class="section" style="background:var(--color-bg-secondary);border-top:1px solid var(--color-border)">
+  <div class="container">
+    <div class="section-heading anim-fade-up">
+      <span class="section-heading__eyebrow">Misschien ook interessant</span>
+      <h2 class="section-heading__title">Gerelateerde producten</h2>
+    </div>
+    <div class="product-grid" data-stagger="0.1" data-stagger-anim="anim-fade-up">
+      {%- for i in (1..3) -%}
+        <article class="product-card">
+          <div class="product-card__media">
+            <div class="placeholder-img" style="aspect-ratio:4/3">{{ 'product-' | append: i | placeholder_svg_tag }}</div>
+            <div class="product-card__overlay">
+              <a href="#" class="btn btn--primary btn--sm product-card__overlay-cta">Bekijk product</a>
+            </div>
+          </div>
+          <div class="product-card__body">
+            <span class="product-card__category">{% cycle 'Walnut', 'Hard Maple', 'Walnut' %}</span>
+            <a href="#" class="product-card__title">Snijplank {% cycle 'Classic', 'Pro', 'Chef' %}</a>
+            <p class="product-card__desc">Handgemaakt van premium hout. CNC-afgewerkt voor maximale precisie.</p>
+            <div class="product-card__footer">
+              <span class="product-card__price">€{{ 89 | plus: i | times: 10 }},00</span>
+            </div>
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Gerelateerde producten",
+  "tag": "section",
+  "settings": [
+    { "type": "range", "id": "products_count", "min": 2, "max": 4, "step": 1, "label": "Aantal producten", "default": 3 }
+  ]
+}
+{% endschema %}
